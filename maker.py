@@ -10,24 +10,26 @@ def generate_killer_tool():
     RESET = "\033[0m"
 
     print(RED + "=" * 60)
-    print(f"{YELLOW}      🔥 UNIVERSAL VIOLENCE GENERATOR - CUSTOM EDITION 🔥")
-    print(f"{CYAN}              Developed for Professional Roasting")
+    print(f"{YELLOW}      🔥 UNIVERSAL VIOLENCE GENERATOR - KILLER EDITION 🔥")
+    print(f"{CYAN}              Developed by: Bilal (Killer_EX9)")
     print(RED + "=" * 60 + RESET)
     
-    # طلب الأسماء من المستخدم
+    # طلب الأسماء الأساسية
     owner = input(CYAN + "[?] Enter YOUR Name (Owner): " + RESET)
     target = input(YELLOW + "[?] Enter TARGET Name (Victim): " + RESET)
-    team = input(CYAN + "[?] Enter your Team/Clan Name (e.g. Brq): " + RESET)
+    team = input(CYAN + "[?] Enter your Team/Clan Name: " + RESET)
     
+    print(f"\n{GREEN}[1] Generate Spam Messages (messages.txt)")
+    print(f"[2] Generate Group Names (names.txt){RESET}")
+    choice = input(CYAN + "[?] Choose (1 or 2): " + RESET)
+
     try:
         count = int(input(GREEN + "[?] How many lines to generate?: " + RESET))
-        min_words = int(input(GREEN + "[?] Min phrases per line: " + RESET))
-        max_words = int(input(GREEN + "[?] Max phrases per line: " + RESET))
     except ValueError:
         print(RED + "[!] Numbers only!" + RESET)
         return
 
-    # القاموس الضخم مع استبدال الأسماء تلقائياً
+    # القاموس الكامل (العربي والإنجليزي والمزخرف)
     words_pool = [
         "كسمك", "كسم شرفك", "العن امك", "يبن القحبه", "العاهره", "يبن الشرموطه", 
         "وربي لاقتل امك", "اليوم انيكك", "طيزك شطه", "بجلخ على كس اختك", 
@@ -49,40 +51,54 @@ def generate_killer_tool():
         f"فحل امك {target}", f"شق امك {target}", f"قعر طيز ابوك {target}",
         f"التربية سيس في {target}", f"انيكك يا {target} يا شرموط", f"{target} is a pussy boy",
         f"I own you {target}", f"خضع {target} لعمك {owner}", f"امك بتتناك مني يا {target}",
-        f"تسجيل خروج عمك ♕{owner}♕ بعد ما طبح {target}🔥",
-        f"تسجيل خروج مرعبك ومخضعك {owner}♕ والضحية {target} خاضع⚡",
         f"يا {target} ڜپﺚﻤ يا منيوك", f"{owner} F*CKED {target}",
         f"يا {target} {team} ينهي شرف عيلتك"
     ]
 
-    file_name = "messages.txt"
-    
-    with open(file_name, "w", encoding="utf-8") as f:
-        for _ in range(count):
-            line_len = random.randint(min_words, max_words)
-            current_line = []
-            
-            for _ in range(line_len):
-                if random.random() > 0.4:
-                    current_line.append(random.choice(words_pool))
-                else:
-                    current_line.append(random.choice(custom_phrases))
-
-            sentence = " ".join(current_line)
-            
-            rand_style = random.random()
-            if rand_style > 0.8:
-                sentence = "# " + sentence
-            elif rand_style > 0.6:
-                sentence = "**" + sentence + "**"
+    if choice == "2":
+        file_name = "names.txt"
+        with open(file_name, "w", encoding="utf-8") as f:
+            for _ in range(count):
+                # اختيار عشوائي بين كلمات القاموس والجمل المخصصة
+                # التأكد أن طول الاسم لا يتجاوز 4 كلمات
+                num_words = random.randint(2, 4)
+                line_parts = []
+                for _ in range(num_words):
+                    source = random.choice([words_pool, custom_phrases])
+                    line_parts.append(random.choice(source))
                 
-            f.write(sentence + "\n")
+                # تنظيف الجمل المختارة لتناسب اسم قروب (دمج الكلمات)
+                group_name = " ".join(line_parts)[:100] # تحديد حد أقصى للحروف أيضاً
+                f.write(group_name + "\n")
+    else:
+        file_name = "messages.txt"
+        try:
+            min_words = int(input(GREEN + "[?] Min phrases per line: " + RESET))
+            max_words = int(input(GREEN + "[?] Max phrases per line: " + RESET))
+        except: return
+
+        with open(file_name, "w", encoding="utf-8") as f:
+            for _ in range(count):
+                line_len = random.randint(min_words, max_words)
+                current_line = []
+                for _ in range(line_len):
+                    if random.random() > 0.4:
+                        current_line.append(random.choice(words_pool))
+                    else:
+                        current_line.append(random.choice(custom_phrases))
+
+                sentence = " ".join(current_line)
+                rand_style = random.random()
+                if rand_style > 0.8:
+                    sentence = "# " + sentence
+                elif rand_style > 0.6:
+                    sentence = "**" + sentence + "**"
+                f.write(sentence + "\n")
 
     print(GREEN + "=" * 60)
-    print(f"[+] DONE! Messages generated for '{target}'")
-    print(f"[+] Owner: {owner} | Team: {team}")
-    print(f"[+] Saved to: {file_name}")
-    print(f"[+] Ready to start the attack! ☠️")
+    print(f"[+] DONE! {count} lines saved to: {file_name}")
+    print(f"[+] Owner: {owner} | Target: {target}")
+    print(f"[+] Bilal (Killer_EX9) Style Applied! ☠️")
     print("=" * 60 + RESET)
 
 if __name__ == "__main__":
